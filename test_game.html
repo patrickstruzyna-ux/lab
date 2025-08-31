@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Test</title>
+</head>
+<body>
+    <div id="test-output"></div>
+    <button onclick="testGame()">Test Game Components</button>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/MazeGenerator.js"></script>
+    <script src="js/Player.js"></script>
+    <script src="js/ItemSystem.js"></script>
+    <script src="js/EnemySystem.js"></script>
+    <script src="js/AudioManager.js"></script>
+    <script src="js/SettingsManager.js"></script>
+    <script src="js/SettingsUI.js"></script>
+    <script src="js/GameManager.js"></script>
+    
+    <script>
+        function log(message) {
+            console.log(message);
+            document.getElementById('test-output').innerHTML += message + '<br>';
+        }
+        
+        function testGame() {
+            log('Testing game components...');
+            
+            // Test Three.js
+            log('THREE.js loaded: ' + (typeof THREE !== 'undefined'));
+            
+            // Test game classes
+            log('GameManager class: ' + (typeof GameManager !== 'undefined'));
+            log('MazeGenerator class: ' + (typeof MazeGenerator !== 'undefined'));
+            log('Player class: ' + (typeof Player !== 'undefined'));
+            log('ItemSystem class: ' + (typeof ItemSystem !== 'undefined'));
+            log('AudioManager class: ' + (typeof AudioManager !== 'undefined'));
+            log('SettingsManager class: ' + (typeof SettingsManager !== 'undefined'));
+            log('SettingsUI class: ' + (typeof SettingsUI !== 'undefined'));
+            
+            // Try to create components
+            try {
+                log('Creating MazeGenerator...');
+                const maze = new MazeGenerator();
+                log('MazeGenerator created successfully');
+                
+                log('Creating SettingsManager...');
+                const settings = new SettingsManager();
+                log('SettingsManager created successfully');
+                
+                log('Creating AudioManager...');
+                const audio = new AudioManager();
+                log('AudioManager created successfully');
+                
+                log('Creating GameManager...');
+                const game = new GameManager();
+                log('GameManager created successfully');
+                
+                log('All components working!');
+                
+            } catch (error) {
+                log('ERROR: ' + error.message);
+                log('ERROR STACK: ' + error.stack);
+            }
+        }
+        
+        // Auto-test on page load
+        window.addEventListener('load', testGame);
+    </script>
+</body>
+</html>

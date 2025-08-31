@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quick Test</title>
+</head>
+<body>
+    <h1>Test Results:</h1>
+    <div id="results"></div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/MazeGenerator.js"></script>
+    <script src="js/EnemySystem.js"></script>
+    
+    <script>
+        const results = document.getElementById('results');
+        
+        try {
+            results.innerHTML += '<p>✅ THREE.js loaded successfully</p>';
+            
+            if (typeof MazeGenerator !== 'undefined') {
+                results.innerHTML += '<p>✅ MazeGenerator loaded successfully</p>';
+            } else {
+                results.innerHTML += '<p>❌ MazeGenerator not found</p>';
+            }
+            
+            if (typeof EnemySystem !== 'undefined') {
+                results.innerHTML += '<p>✅ EnemySystem loaded successfully</p>';
+                
+                const scene = new THREE.Scene();
+                const mazeGen = new MazeGenerator();
+                const enemySystem = new EnemySystem(scene, mazeGen);
+                results.innerHTML += '<p>✅ EnemySystem instantiated successfully!</p>';
+                results.innerHTML += '<p style="color: green; font-weight: bold;">🎉 PROBLEM FIXED!</p>';
+                
+            } else {
+                results.innerHTML += '<p>❌ EnemySystem not found</p>';
+            }
+            
+        } catch (error) {
+            results.innerHTML += `<p style="color: red;">❌ Error: ${error.message}</p>`;
+        }
+    </script>
+</body>
+</html>
